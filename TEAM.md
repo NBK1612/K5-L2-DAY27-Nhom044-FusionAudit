@@ -2,10 +2,10 @@
 
 ## Thông tin nhóm
 
-- Tên nhóm (mã nhóm):
-- Lớp / Level:
-- Nhánh thực hiện: A / B / C
-- Repo nhóm: `K5-<Level>-DAY27-<TenNhom>-FusionAudit`
+- Tên nhóm (mã nhóm): Nhom044 (T044)
+- Lớp / Level: L2
+- Nhánh thực hiện: B
+- Repo nhóm: `K5-L2-DAY27-Nhom044-FusionAudit`
 
 ## Thành viên
 
@@ -13,14 +13,21 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | ...    | ...  | ...   | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | ...    | ...  | ...   | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | ...    | ...  | ...   | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối nếu nhóm 4) |
-|   4 | ...    | ...  | ...   | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
-
-*(Nếu nhóm 5 người, thêm dòng `5` với bí danh `P5`, vai trò `Điều phối (giữ giờ, 5 slide)`.)*
+|   1 | Lê Ngọc Dũng       | ... | ... | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
+|   2 | Nguyễn Bảo Khánh   | ... | ... | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
+|   3 | Bùi Quang Huy      | ... | ... | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt) |
+|   4 | Nguyễn Sỹ Kiên     | ... | ... | P4 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+|   5 | Nguyễn Xuân Anh    | ... | ... | P5 | Điều phối (giữ giờ, 5 slide) |
 
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+
+| Máy CVAT | Sequence | Quỹ lượt dự kiến |
+| --- | --- | ---: |
+| P2 Nguyễn Bảo Khánh | `sequence_01` (+ `sequence_05` hold-out) | 6 (+6) |
+| P1 Lê Ngọc Dũng | `sequence_02` | 6 |
+| P4 Nguyễn Sỹ Kiên | `sequence_03` | 6 |
+| P5 Nguyễn Xuân Anh | `sequence_04` | 6 |
+| P3 Bùi Quang Huy | — (giữ `audit_log.csv`) | — |
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
