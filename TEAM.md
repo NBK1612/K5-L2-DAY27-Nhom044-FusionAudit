@@ -21,13 +21,13 @@
 
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
 
-| Máy CVAT | Sequence | Quỹ lượt dự kiến |
-| --- | --- | ---: |
-| P2 Nguyễn Bảo Khánh | `sequence_01` (+ `sequence_05` hold-out) | 6 (+6) |
-| P1 Lê Ngọc Dũng | `sequence_02` | 6 |
-| P4 Nguyễn Sỹ Kiên | `sequence_03` | 6 |
-| P5 Nguyễn Xuân Anh | `sequence_04` | 6 |
-| P3 Bùi Quang Huy | — (giữ `audit_log.csv`) | — |
+Chia máy CVAT (quỹ lượt dự kiến):
+
+- P2 Nguyễn Bảo Khánh: `sequence_01` (6 lượt) + `sequence_05` hold-out (6 lượt)
+- P1 Lê Ngọc Dũng: `sequence_02` (6 lượt)
+- P4 Nguyễn Sỹ Kiên: `sequence_03` (6 lượt)
+- P5 Nguyễn Xuân Anh: `sequence_04` (6 lượt)
+- P3 Bùi Quang Huy: không giữ máy, giữ `audit_log.csv`
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
