@@ -13,11 +13,11 @@
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
-|   1 | Lê Ngọc Dũng       | 03103 | — | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | Nguyễn Bảo Khánh   | 03191 | — | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
-|   3 | Bùi Quang Huy      | 03201 | — | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt) |
-|   4 | Nguyễn Sỹ Kiên     | 03245 | — | P4 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
-|   5 | Nguyễn Xuân Anh    | 03101 | — | P5 | Điều phối (giữ giờ, 5 slide) |
+|   1 | Lê Ngọc Dũng       | 2A202603103 | — | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
+|   2 | Nguyễn Bảo Khánh   | 2A202603191 | — | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
+|   3 | Bùi Quang Huy      | 2A202603201 | — | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt) |
+|   4 | Nguyễn Sỹ Kiên     | 2A202603245 | — | P4 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
+|   5 | Nguyễn Xuân Anh    | 2A202603101 | — | P5 | Điều phối (giữ giờ, 5 slide) |
 
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
 
