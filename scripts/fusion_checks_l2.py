@@ -24,6 +24,8 @@ DEFAULTS = {
     "size_cv": 0.05, "yaw_jump_deg": 120, "v_max_car_ms": 50, "no_support_frames": 3,
     "min_points": 10, "match_gate_px": 120,
     "car_size_range": {"l": [3.0, 6.0], "w": [1.4, 2.3], "h": [1.2, 2.2]},
+    # branch B (nhom T044)
+    "jump_min_m": 1.0, "point_drop_ratio": 0.4,
     "rules_on": ["calib_step", "moving_only", "size_plausible", "size_drift", "implied_speed", "no_support"],
 }
 RULES = {}
@@ -189,18 +191,74 @@ def implied_speed(ctx):
 def no_support(ctx):
     """Cuboid with almost no LiDAR points inside for several consecutive frames."""
     th, out = ctx["th"], []
-    clouds = {}
     for tid, rows in ctx["tracks"].items():
-        bad = []
-        for row in rows:
-            if row["frame"] not in clouds:
-                clouds[row["frame"]] = read_pcd_xyz(ctx["dir"] / f"lidar/{row['frame']:06d}.pcd")
-            cloud = clouds[row["frame"]]
-            above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]  # ignore road points
-            if points_in_box(above_floor, row) < th["min_points"]:
-                bad.append(row["frame"])
+        bad = [row["frame"] for row in rows if box_points(ctx, row) < th["min_points"]]
         for start, end in runs(bad, th["no_support_frames"]):
             out.append(flag(ctx, "support", "no_support", f"< {th['min_points']} pts", "", tid, start, end))
+    return out
+
+
+def box_points(ctx, row):
+    """LiDAR points inside one cuboid, road points ignored. Point clouds are read once per frame."""
+    clouds = ctx.setdefault("clouds", {})
+    if row["frame"] not in clouds:
+        clouds[row["frame"]] = read_pcd_xyz(ctx["dir"] / f"lidar/{row['frame']:06d}.pcd")
+    cloud = clouds[row["frame"]]
+    above_floor = cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2]  # ignore road points
+    return points_in_box(above_floor, row)
+
+
+@rule("position_jump")
+def position_jump(ctx):
+    """Branch B. A track centre jumps far more than its own usual frame-to-frame step.
+
+    implied_speed only fires above v_max_car_ms (> 5 m in 0.1 s), so an ID swap between two
+    neighbouring cars 3-4 m apart slips through. Here each track is compared with its own median
+    step: a parked car (~0.05 m/frame) that moves 3 m, or a moving car that leaps 1 m off its
+    rhythm, is flagged. When another track jumps at the same frame onto this one's previous
+    position, the value names it as the likely swap partner.
+    """
+    th, out = ctx["th"], []
+    jumps = {}
+    for tid, rows in ctx["tracks"].items():
+        pairs = [(a, b) for a, b in zip(rows, rows[1:]) if b["frame"] == a["frame"] + 1]
+        steps = [math.hypot(b["x"] - a["x"], b["y"] - a["y"]) for a, b in pairs]
+        if not steps:
+            continue
+        usual = float(np.median(steps))
+        for (prev, cur), step in zip(pairs, steps):
+            if step - usual > th["jump_min_m"]:
+                jumps.setdefault(cur["frame"], []).append((tid, prev, cur, step, usual))
+    for frame, items in jumps.items():
+        for tid, prev, cur, step, usual in items:
+            partner = ""
+            for other, o_prev, o_cur, _, _ in items:
+                if other != tid and math.hypot(cur["x"] - o_prev["x"], cur["y"] - o_prev["y"]) < th["jump_min_m"]:
+                    partner = f", swap with track {other}"
+            out.append(flag(ctx, "label", "position_jump", f"{step:.2f} m vs usual {usual:.2f} m{partner}",
+                            "", tid, prev["frame"], frame))
+    return out
+
+
+@rule("point_drop")
+def point_drop(ctx):
+    """Branch B. LiDAR points inside a box fall well below the track's own median for N frames.
+
+    no_support only fires when a box is almost empty (< min_points). A box that slides half off
+    its car, or shrinks, still holds points; comparing with the same track's median count
+    catches it. Empty boxes are left to no_support (median below min_points is skipped).
+    """
+    th, out = ctx["th"], []
+    for tid, rows in ctx["tracks"].items():
+        counts = {row["frame"]: box_points(ctx, row) for row in rows}
+        usual = float(np.median(list(counts.values())))
+        if usual < th["min_points"]:
+            continue
+        bad = [f for f, n in counts.items() if n < th["point_drop_ratio"] * usual]
+        for start, end in runs(bad, th["no_support_frames"]):
+            low = min(counts[f] for f in range(start, end + 1))
+            out.append(flag(ctx, "support", "point_drop", f"{low} pts vs usual {usual:.0f} ({low / usual:.0%})",
+                            "", tid, start, end))
     return out
 
 

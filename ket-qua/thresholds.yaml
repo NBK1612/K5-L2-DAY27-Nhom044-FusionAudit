@@ -10,4 +10,7 @@ no_support_frames: 3    # lý do:
 min_points: 10
 match_gate_px: 120
 car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
-rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
+# Nhánh B · 2 luật mới (position_jump, point_drop)
+jump_min_m: 1.0         # lý do: seq01-04, xe đỗ nhích ≤ 0,14 m/frame (p99), xe chạy lệch nhịp ≤ 0,3 m; chỉ seq03 track 4 và 6 nhảy 8,4 m (frame 12)
+point_drop_ratio: 0.4   # lý do: seq01-04, số điểm LiDAR thấp nhất / trung vị của chính track ≥ 0,66 (seq02 track 7); 0,4 chừa biên dưới mức đó
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, position_jump, point_drop]
