@@ -1,16 +1,15 @@
-# Day 27 · ngưỡng của nhóm. Mỗi dòng một lý do lấy từ track_health_0N.csv.
-calib_deg: 0.5          # tiêu chí lô, không đổi
-calib_min_frames: 3     # lý do:
-moving_px: 6.0          # lý do:
-moving_speed_ms: 1.0    # lý do:
-size_cv: 0.05           # lý do:
-yaw_jump_deg: 120       # lý do:
-v_max_car_ms: 50        # lý do:
-no_support_frames: 3    # lý do:
-min_points: 10
-match_gate_px: 120
-car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
-# Nhánh B · 2 luật mới (position_jump, point_drop)
-jump_min_m: 1.0         # lý do: seq01-04, xe đỗ nhích ≤ 0,14 m/frame (p99), xe chạy lệch nhịp ≤ 0,3 m; chỉ seq03 track 4 và 6 nhảy 8,4 m (frame 12)
-point_drop_ratio: 0.4   # lý do: seq01-04, số điểm LiDAR thấp nhất / trung vị của chính track ≥ 0,66 (seq02 track 7); 0,4 chừa biên dưới mức đó
+# Day 27 - Nhom044 - P1 Le Ngoc Dung - DE XUAT, CHUA KHOA
+calib_deg: 0.5 # tiêu chí lô, không đổi
+calib_min_frames: 3 # lý do: seq01 cam03 vượt 0.5 độ 12 frame; seq03 cam05 gap vượt 6 px 10 frame; giữ 3 để lọc nhiễu ngắn, chưa tối ưu hóa
+moving_px: 6.0 # lý do: 11/12 camera-sequence có gap trung vị dưới 6 px; seq03 cam05 7.508 px; trong frame 0-9 median gap 9.666 px
+moving_speed_ms: 1.0 # lý do: 24 track đỗ đủ 20 frame có median 0.36-0.75 m/s, 16 track chạy 6.77-13.36 m/s; track90 = 0
+size_cv: 0.05 # lý do: 38/41 CV = 0, hai CV 0.0208 và 0.021, một CV 0.1111; luật dùng 2*CV = 10%, biến động từng frame lớn nhất 25% so với nhóm còn lại <=4.352%
+yaw_jump_deg: 120 # lý do: 40/41 track có max yaw jump 0 độ, seq03 track2 đạt 180 độ
+v_max_car_ms: 50 # lý do: max vận tốc bước 84.458 và 84.444 m/s tại seq03 track4/6, các track khác <=14.067 m/s
+no_support_frames: 3 # lý do: seq04 track90 thiếu điểm liên tục 8 frame (4-11); giữ 3 để lọc nhiễu ngắn, cần kiểm chứng trực quan
+min_points: 10 # lý do: min support của 40 track khác >=336, track90 = 0; giữ ngưỡng bảo thủ
+match_gate_px: 120 # lý do: giữ mặc định ghép gần nhất; chưa có thống kê các detection bị loại để hiệu chỉnh
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]} # lý do: chiều dài trung bình nhóm còn lại 4.21-4.90 m, seq04 track5 = 9.50 m; giữ giới hạn w/h theo mẫu, chưa có phân bố đầy đủ
+jump_min_m: 1.0 # lý do: seq03 track4/6 có max_excess 8.390405/8.399188 m; các track còn lại <=0.117261 m; ngưỡng 1 m phân tách hai nhóm trên seq01-04
+point_drop_ratio: 0.4 # lý do: 40 track có median support >=10 đều có min/median >=0.66349 (seq02 track7); track90 median=0 do no_support xử lý
 rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support, position_jump, point_drop]
