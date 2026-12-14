@@ -1,4 +1,6 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_04,5,5,cam05,P5,xac nhan co size_plausible l=9.50m,co dung: xe con that dai ~4.8m nhung cuboid keo dai 9.50m thua hai dau trong tren LiDAR va cam05 (LBL)
+sequence_04,5,90,cam05,P5,xac nhan co no_support frame 4-11 <10 pts,co dung: box ma (ghost) 0 diem LiDAR than xe va khong co xe tren anh cam05 (MDL/LBL)
 sequence_01,7,6,cam03,P2,"calib_step cam03 8-19: mốc trước bước nhảy","khớp: box u=1273-1363, xe lộ u=1288-1363, mép phải trùng"
 sequence_01,8,6,cam03,P2,"calib_step cam03 8-19: frame đầu, so xe đỗ 6 với xe chạy 7","xe đỗ 6 lệch trái ~18 px, xe chạy 7 lệch trái ~23 px; đỗ lệch như chạy -> calib, cờ đúng"
 sequence_01,10,3,cam01,P2,"size_drift track 3 10-19: l 4.35->5.44 m","box dài 5,44 m vs cụm LiDAR 4,35 m, dư ~0,55 m mỗi đầu; frame 0-9 khớp -> LBL, cờ đúng"
