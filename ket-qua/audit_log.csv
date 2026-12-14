@@ -1,4 +1,10 @@
 seq,frame,track_id,cam,reviewer,reason,finding
+sequence_02,10,8,cam03,P1,"kiem chung truc quan frame 10: cuboid - LiDAR - camera","camera lech nhe; LiDAR khop; cuboid hop ly"
+sequence_02,8,8,cam01,P1,"kiem chung truc quan frame 8: cuboid - LiDAR - camera","camera lech nhe; LiDAR khop; cuboid hop ly"
+sequence_02,8,8,cam03,P1,"kiem chung truc quan frame 8: cuboid - LiDAR - camera","camera lech nhe; LiDAR khop; cuboid hop ly"
+sequence_02,12,10,cam05,P1,"kiem chung truc quan frame 12: cuboid - LiDAR - camera","camera lech nhe; LiDAR khop; cuboid hop ly"
+sequence_02,1,7,cam03,P1,"kiem chung truc quan frame 1: cuboid - LiDAR - camera","camera khop; LiDAR khop; cuboid hop ly"
+sequence_02,11,1,cam05,P1,"kiem chung truc quan frame 11: cuboid - LiDAR - camera","camera lech nhe; LiDAR khop; cuboid hop ly"
 sequence_04,5,5,cam05,P5,xac nhan co size_plausible l=9.50m,co dung: xe con that dai ~4.8m nhung cuboid keo dai 9.50m thua hai dau trong tren LiDAR va cam05 (LBL)
 sequence_04,5,90,cam05,P5,xac nhan co no_support frame 4-11 <10 pts,co dung: box ma (ghost) 0 diem LiDAR than xe va khong co xe tren anh cam05 (MDL/LBL)
 sequence_01,7,6,cam03,P2,"calib_step cam03 8-19: mốc trước bước nhảy","khớp: box u=1273-1363, xe lộ u=1288-1363, mép phải trùng"
