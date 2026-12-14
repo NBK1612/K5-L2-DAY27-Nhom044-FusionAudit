@@ -31,9 +31,9 @@ Chia máy CVAT (quỹ lượt dự kiến):
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: `track_id` 1 (0,58 m/s): cuboid ôm khít cụm điểm LiDAR; độ lệch hình chiếu cam01 1,0 px, cam05 1,4 px (ngoài khung cam03).
+- Xe chạy track: `track_id` 7 (13,05 m/s): cuboid ôm khít cụm điểm LiDAR; độ lệch hình chiếu cam01 0,8 px, cam03 3,0 px, cam05 2,3 px.
+- Nhân chứng đang bất đồng (nếu có): Không. Ở frame 0, độ lệch trung vị xe đỗ / xe chạy là cam01 1,3 / 1,1 px, cam03 1,3 / 1,1 px, cam05 2,1 / 1,2 px, đều ≤ 3,4 px (ngưỡng 0,5° ≈ 9 px), xe chạy không lệch hơn xe đỗ. Kết luận: điểm LiDAR, ảnh và cuboid đồng ý ở frame 0; chưa kết luận cho các frame sau.
 
 ## Cá nhân
 
