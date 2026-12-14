@@ -1,0 +1,6 @@
+seq,kind,cam,track_id,frame_from,frame_to,rule,value,checked,correct
+sequence_05,calib,cam01,,12,19,calib_step,0.75 deg,yes,yes
+sequence_05,label,,3,14,15,implied_speed,95 m/s,yes,yes
+sequence_05,label,,8,14,15,implied_speed,91 m/s,yes,yes
+sequence_05,label,,3,14,15,position_jump,"9.46 m vs usual 0.07 m, swap with track 8",yes,yes
+sequence_05,label,,8,14,15,position_jump,"9.09 m vs usual 0.62 m, swap with track 3",yes,yes
